@@ -35,17 +35,4 @@ document.addEventListener('DOMContentLoaded', () => {
     window.location.href = `mailto:info@essellglobal.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 });
-document.addEventListener('DOMContentLoaded',()=>{
- const slides=[...document.querySelectorAll('.v5-hero-image img')];
- if(slides.length<2)return;
- const labels=['Bags','Bedding','Cookware'];let index=0;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches;
- const pause=document.querySelector('[data-hero-pause]');
- function show(n){index=(n+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.toggle('is-active',i===index);s.setAttribute('aria-hidden',String(i!==index))});document.querySelector('[data-hero-label]').textContent=labels[index];}
- function state(){pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');}
- document.querySelector('[data-hero-next]').addEventListener('click',()=>{paused=true;show(index+1);state()});
- document.querySelector('[data-hero-prev]').addEventListener('click',()=>{paused=true;show(index-1);state()});
- pause.addEventListener('click',()=>{paused=!paused;state()});
- setInterval(()=>{if(!paused&&!document.hidden)show(index+1)},6000);
- reduced.addEventListener('change',e=>{if(e.matches){paused=true;state()}});show(0);state();
-});
+document.addEventListener('DOMContentLoaded',()=>{const slides=[...document.querySelectorAll('.v5-hero-image img')],dots=[...document.querySelectorAll('[data-hero-dot]')];if(slides.length<2||dots.length!==slides.length)return;const content=[["Custom product development","Your one-stop partner for all your custom product needs.","Custom development, private label, global sourcing and brand programs — built around your audience.","Explore products","/products/"],["Continuity programs","Products people love. Programs that build loyalty.","Coordinated collections for retail, gifting, incentives and repeat engagement.","Explore continuity programs","/services/#continuity"],["Licensed and exclusive brands","Recognized brands. Exceptional products.","Explore distinctive brand-led collections across everyday categories.","Explore brands","/license-exclusive-brands/"],["Global sourcing","Global sourcing. Seamless execution.","From product development and production coordination to warehousing and delivery planning.","Explore our services","/services/"]];const reduced=matchMedia('(prefers-reduced-motion: reduce)'),pause=document.querySelector('[data-hero-pause]');let index=0,paused=reduced.matches;function show(n){index=(n+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.toggle('is-active',i===index);s.setAttribute('aria-hidden',String(i!==index))});dots.forEach((d,i)=>d.setAttribute('aria-pressed',String(i===index)));const [k,t,p,l,u]=content[index];document.querySelector('[data-hero-kicker]').textContent=k;document.querySelector('[data-hero-title]').textContent=t;document.querySelector('[data-hero-description]').textContent=p;const link=document.querySelector('[data-hero-link]');link.textContent=l;link.href=u;}function state(){pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')}dots.forEach((d,i)=>d.addEventListener('click',()=>{paused=true;show(i);state()}));pause.addEventListener('click',()=>{paused=!paused;state()});setInterval(()=>{if(!paused&&!document.hidden&&!document.querySelector('.v5-hero').matches(':focus-within'))show(index+1)},6500);reduced.addEventListener('change',e=>{if(e.matches){paused=true;state()}});show(0);state()});
