@@ -77,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const description = hero.querySelector('[data-hero-description]');
     let current = 0;
     let paused = false;
+    const pauseButton = hero.querySelector('.hero-pause');
     function show(index) {
       current = index;
       photos.forEach((photo, i) => photo.classList.toggle('is-active', i === index));
@@ -100,8 +101,13 @@ document.addEventListener('DOMContentLoaded', () => {
       paused = true;
       clearTimeout(timer);
     }
-    dots.forEach((dot, i) => dot.addEventListener('click', () => { stopRotation(); show(i); }));
-    hero.addEventListener('focusin', stopRotation);
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); schedule(); }));
+    pauseButton?.addEventListener('click', () => {
+      paused = !paused;
+      pauseButton.textContent = paused ? 'Play' : 'Pause';
+      pauseButton.setAttribute('aria-label', paused ? 'Resume slideshow' : 'Pause slideshow');
+      schedule();
+    });
     reducedMotion.addEventListener('change', schedule);
     schedule();
     document.addEventListener('visibilitychange', schedule);
