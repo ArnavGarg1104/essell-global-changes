@@ -8,6 +8,15 @@ document.addEventListener('DOMContentLoaded', () => {
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       mobile.hidden = !open;
     });
+    mobile.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+    toggle.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !mobile.hidden) toggle.click();
+    });
     mobile.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
       mobile.hidden = true;
       toggle.setAttribute('aria-expanded', 'false');
@@ -26,13 +35,101 @@ document.addEventListener('DOMContentLoaded', () => {
     select.value = interest;
   }
   const form = document.querySelector('#contact-form');
-  if (form) form.addEventListener('submit', event => {
+  if (form) form.addEventListener('submit', async event => {
     event.preventDefault();
     const data = new FormData(form);
+    if (form.dataset.endpoint) {
+      const status = document.querySelector('#form-status');
+      const submit = form.querySelector('[type="submit"]');
+      submit.disabled = true;
+      status.textContent = 'Sending your enquiry…';
+      try {
+        const response = await fetch(form.dataset.endpoint, {
+          method: 'POST', body: data, headers: { Accept: 'application/json' }
+        });
+        if (!response.ok) throw new Error('Enquiry delivery failed');
+        status.textContent = 'Your enquiry was sent. Thank you.';
+        form.reset();
+        if (interest && select) select.value = interest;
+      } catch {
+        status.textContent = 'We could not send your enquiry. Try again or email info@essellglobal.com.';
+      } finally {
+        submit.disabled = false;
+      }
+      return;
+    }
     const subject = `Essell Global project inquiry — ${data.get('interest') || 'General'}`;
     const body = `Name: ${data.get('name')}\nCompany: ${data.get('company')}\nEmail: ${data.get('email')}\nInterest: ${data.get('interest')}\n\nProject details:\n${data.get('message')}`;
     document.querySelector('#form-status').textContent = 'Your email app will open with a prepared message. Please send it there.';
     window.location.href = `mailto:info@essellglobal.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 });
-document.addEventListener('DOMContentLoaded',()=>{const slides=[...document.querySelectorAll('.v5-hero-image img')],dots=[...document.querySelectorAll('[data-hero-dot]')];if(slides.length<2||dots.length!==slides.length)return;const content=[["Custom product development","Your one-stop partner for all your custom product needs.","Custom development, private label, global sourcing and brand programs — built around your audience.","Explore products","/products/"],["Continuity programs","Products people love. Programs that build loyalty.","Coordinated collections for retail, gifting, incentives and repeat engagement.","Explore continuity programs","/services/#continuity"],["Licensed and exclusive brands","Recognized brands. Exceptional products.","Explore distinctive brand-led collections across everyday categories.","Explore brands","/license-exclusive-brands/"],["Global sourcing","Global sourcing. Seamless execution.","From product development and production coordination to warehousing and delivery planning.","Explore our services","/services/"]];const reduced=matchMedia('(prefers-reduced-motion: reduce)'),pause=document.querySelector('[data-hero-pause]');let index=0,paused=reduced.matches;function show(n){index=(n+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.toggle('is-active',i===index);s.setAttribute('aria-hidden',String(i!==index))});dots.forEach((d,i)=>d.setAttribute('aria-pressed',String(i===index)));const [k,t,p,l,u]=content[index];document.querySelector('[data-hero-kicker]').textContent=k;document.querySelector('[data-hero-title]').textContent=t;document.querySelector('[data-hero-description]').textContent=p;const link=document.querySelector('[data-hero-link]');link.textContent=l;link.href=u;}function state(){pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')}dots.forEach((d,i)=>d.addEventListener('click',()=>{paused=true;show(i);state()}));pause.addEventListener('click',()=>{paused=!paused;state()});setInterval(()=>{if(!paused&&!document.hidden&&!document.querySelector('.v5-hero').matches(':focus-within'))show(index+1)},6500);reduced.addEventListener('change',e=>{if(e.matches){paused=true;state()}});show(0);state()});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const hero = document.querySelector('.v5-hero');
+  if (hero) {
+    const photos = [...hero.querySelectorAll('.v5-hero-image img')];
+    const dots = [...hero.querySelectorAll('[data-hero-dot]')];
+    const kicker = hero.querySelector('[data-hero-kicker]');
+    const title = hero.querySelector('[data-hero-title]');
+    const description = hero.querySelector('[data-hero-description]');
+    let current = 0;
+    let paused = false;
+    function show(index) {
+      current = index;
+      photos.forEach((photo, i) => photo.classList.toggle('is-active', i === index));
+      dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === index)));
+      const slide = dots[index].dataset;
+      kicker.textContent = slide.kicker;
+      title.textContent = slide.headline;
+      description.textContent = slide.description;
+    }
+    hero.querySelector('.hero-controls').hidden = false;
+    let timer;
+    function schedule() {
+      clearTimeout(timer);
+      if (paused || reducedMotion.matches || document.hidden) return;
+      timer = setTimeout(() => {
+        show((current + 1) % photos.length);
+        schedule();
+      }, 6500);
+    }
+    function stopRotation() {
+      paused = true;
+      clearTimeout(timer);
+    }
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { stopRotation(); show(i); }));
+    hero.addEventListener('focusin', stopRotation);
+    reducedMotion.addEventListener('change', schedule);
+    schedule();
+    document.addEventListener('visibilitychange', schedule);
+  }
+
+  const rail = document.querySelector('.brand-marquee');
+  if (rail) {
+    const updateRail = () => rail.classList.toggle('has-started', !reducedMotion.matches);
+    reducedMotion.addEventListener('change', updateRail);
+    updateRail();
+  }
+
+  const dialog = document.querySelector('.gallery-dialog');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const largeImage = dialog.querySelector('img');
+    let opener;
+    document.querySelectorAll('[data-gallery-image]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        opener = link;
+        largeImage.src = link.href;
+        largeImage.alt = link.querySelector('img').alt;
+        dialog.showModal();
+      });
+    });
+    dialog.querySelector('[data-gallery-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => { largeImage.removeAttribute('src'); opener?.focus(); });
+  }
+});
