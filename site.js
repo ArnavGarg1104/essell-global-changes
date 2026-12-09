@@ -77,7 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const description = hero.querySelector('[data-hero-description]');
     let current = 0;
     let paused = false;
-    const pauseButton = hero.querySelector('.hero-pause');
+    const previous = hero.querySelector('[data-hero-prev]');
+    const next = hero.querySelector('[data-hero-next]');
     function show(index) {
       current = index;
       photos.forEach((photo, i) => photo.classList.toggle('is-active', i === index));
@@ -95,24 +96,33 @@ document.addEventListener('DOMContentLoaded', () => {
       timer = setTimeout(() => {
         show((current + 1) % photos.length);
         schedule();
-      }, 6500);
+      }, 4000);
     }
-    function stopRotation() {
-      paused = true;
-      clearTimeout(timer);
-    }
-    dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); schedule(); }));
-    pauseButton?.addEventListener('click', () => {
-      paused = !paused;
-      pauseButton.textContent = paused ? 'Play' : 'Pause';
-      pauseButton.setAttribute('aria-label', paused ? 'Resume slideshow' : 'Pause slideshow');
-      schedule();
-    });
+    previous?.addEventListener('click', () => { show((current - 1 + photos.length) % photos.length); schedule(); });
+    next?.addEventListener('click', () => { show((current + 1) % photos.length); schedule(); });
+    hero.addEventListener('mouseenter', () => { paused = true; schedule(); });
+    hero.addEventListener('mouseleave', () => { paused = false; schedule(); });
+    hero.addEventListener('focusin', () => { paused = true; schedule(); });
+    hero.addEventListener('focusout', event => { if (!hero.contains(event.relatedTarget)) { paused = false; schedule(); } });
     reducedMotion.addEventListener('change', schedule);
     schedule();
     document.addEventListener('visibilitychange', schedule);
   }
 
+  const film = document.querySelector('.editorial-film video');
+  if (film) {
+    film.muted = true;
+    const syncFilm = visible => {
+      if (visible && !reducedMotion.matches && !document.hidden) film.play().catch(() => {});
+      else film.pause();
+    };
+    if ('IntersectionObserver' in window) {
+      let visible = false;
+      new IntersectionObserver(entries => { visible = entries[0].isIntersecting; syncFilm(visible); }, {threshold: 0.15}).observe(film);
+      reducedMotion.addEventListener('change', () => syncFilm(visible));
+      document.addEventListener('visibilitychange', () => syncFilm(visible));
+    } else syncFilm(true);
+  }
   const rail = document.querySelector('.brand-marquee');
   if (rail) {
     const updateRail = () => rail.classList.toggle('has-started', !reducedMotion.matches);
