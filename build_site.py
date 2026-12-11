@@ -92,7 +92,7 @@ def page(path, title, description, content, active="", extra_head="", robots="in
 <link rel="canonical" href="{canonical}"><meta name="robots" content="{robots}">
 <meta property="og:type" content="website"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{BASE}{IMG['hero']}">
 <link rel="icon" href="/assets/essell/essell-round-g2.png">
-<link rel="stylesheet" href="/site-v5.css?v=17"><script src="/site.js?v=15" defer></script>
+<link rel="stylesheet" href="/site-v5.css?v=19"><script src="/site.js?v=15" defer></script>
 {extra_head}
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -160,6 +160,18 @@ def home():
         f'<a class="v5-product" href="/products/{key}/"><div class="v5-product-image">{image(key, f"Illustrative {alt} concept")}</div><div class="v5-product-caption"><span>{label}</span></div></a>'
         for label, key, alt in featured
     )
+    services = [
+        ("idea", "Develop a product", "Take a sketch through materials and samples.", "/services/"),
+        ("tag", "Create a private label", "Put your name on the product and packaging.", "/private-label/"),
+        ("award", "Find a licensed brand", "Match a familiar name to your audience.", "/license-exclusive-brands/"),
+        ("globe", "Source and deliver", "Plan global sourcing, warehousing and shipping.", "/services/#sourcing"),
+        ("calendar", "Build a continuity program", "Give customers a collection to come back for.", "/services/#continuity"),
+        ("sample", "Choose a corporate gift", "Mark an occasion with merchandise made for it.", "/corporate-gifting/"),
+    ]
+    service_links = ''.join(
+        f'<a href="{url}">{symbol(icon)}<div><h3>{title}</h3><p>{copy}</p></div></a>'
+        for icon, title, copy, url in services
+    )
     slides = [
         ("Custom product development", "From concept to collection.",
          "Custom product development, private label and branded merchandise for businesses worldwide.", "hero"),
@@ -187,30 +199,58 @@ def home():
 <div class="hero-actions">{button("Discuss your project", "/contact-us/")}{button("Explore products", "/products/", "outline")}</div>
 </div><div class="hero-controls" aria-label="Choose a featured capability" hidden><div class="hero-dots" hidden aria-hidden="true">{dots}</div><button type="button" class="hero-arrow hero-prev" aria-label="Previous slide" data-hero-prev>‹</button><button type="button" class="hero-arrow hero-next" aria-label="Next slide" data-hero-next>›</button></div></div></section>
 
-<section class="v5-section v5-offerings" id="capabilities"><div class="wrap"><div class="v5-section-intro"><div><p class="eyebrow">Our expertise</p><h2>How can we help?</h2></div><p>From product development to global delivery, we help businesses create merchandise that connects with their customers. Explore the solutions that fit your next project.</p></div><div class="v5-offering-list"><a href="/services/"><img src="/assets/essell-current/development-v4.png" alt="" loading="lazy"><div class="service-tile-copy"><h3>Product development</h3><p>From initial concepts and material selection to samples and finished products.</p><span class="service-arrow" aria-hidden="true">↗</span></div></a><a href="/private-label/"><img src="/assets/essell-current/handbags.jpeg" alt="" loading="lazy"><div class="service-tile-copy"><h3>Private label &amp; branded merchandise</h3><p>Develop distinctive products and packaging that reflect your brand.</p><span class="service-arrow" aria-hidden="true">↗</span></div></a><a href="/services/#continuity"><img src="/assets/essell-current/bedding-hero.jpg" alt="" loading="lazy"><div class="service-tile-copy"><h3>Loyalty &amp; continuity programs</h3><p>Build coordinated merchandise programs that encourage repeat engagement.</p><span class="service-arrow" aria-hidden="true">↗</span></div></a><a href="/license-exclusive-brands/"><img src="/assets/essell-current/cookware-ceramic.jpeg" alt="" loading="lazy"><div class="service-tile-copy"><h3>Licensed &amp; exclusive brands</h3><p>Explore relevant brand opportunities for your market and audience.</p><span class="service-arrow" aria-hidden="true">↗</span></div></a><a href="/corporate-gifting/"><img src="/assets/essell-current/drinkware-v4.png" alt="" loading="lazy"><div class="service-tile-copy"><h3>Corporate &amp; promotional gifting</h3><p>Create meaningful merchandise for recognition, campaigns and events.</p><span class="service-arrow" aria-hidden="true">↗</span></div></a><a href="/services/#sourcing"><img src="/assets/essell-current/luggage-v4.png" alt="" loading="lazy"><div class="service-tile-copy"><h3>Global sourcing &amp; logistics</h3><p>Coordinate sourcing, production, quality requirements and delivery.</p><span class="service-arrow" aria-hidden="true">↗</span></div></a></div></div></section>
-<section class="v5-section v5-gallery-section"><div class="wrap"><div class="catalog-heading"><div><p class="eyebrow">Our product categories</p><h2>Explore products.</h2><p class="catalog-intro">Discover a versatile range of collections for retail, gifting and loyalty programs.</p></div>{button('Browse all products','/products/','text')}</div><div class="v5-product-grid">{gallery}</div></div></section>
+<section class="service-chapter" id="capabilities"><div class="wrap"><h2>How can we help?</h2><div class="service-options">{service_links}</div></div></section>
 <section class="textile-film editorial-film" id="collection-film" aria-label="Home textiles collection film"><div class="wrap film-heading"><p class="eyebrow">A closer look</p><h2>Designed for everyday living.</h2><p>Explore our home textile collection in motion.</p></div><video autoplay muted loop playsinline preload="metadata" poster="/assets/essell-current/bedding-hero.jpg" aria-label="Home textiles collection film" src="/assets/essell-current/home-textile-commercial.mp4"></video></section>
 {brand_portfolio(moving=True)}
-<section class="editorial-more"><div class="wrap"><div class="catalog-heading"><div><p class="eyebrow">Beyond the everyday</p><h2>More ways to build your collection.</h2></div><a class="button button-text" href="/products/">View all categories</a></div><div class="editorial-more-grid"><a href="/products/luggage/"><img src="/assets/essell-current/luggage-v4.png" alt="Travel &amp; luggage" loading="lazy"><h3>Travel &amp; luggage <span aria-hidden="true">↗</span></h3></a><a href="/products/electronics/"><img src="/assets/essell-current/electronics-v4.png" alt="Electronics" loading="lazy"><h3>Electronics <span aria-hidden="true">↗</span></h3></a><a href="/products/outdoor/"><img src="/assets/essell-current/outdoor-v4.png" alt="Outdoor &amp; lifestyle" loading="lazy"><h3>Outdoor &amp; lifestyle <span aria-hidden="true">↗</span></h3></a><a href="/products/drinkware/"><img src="/assets/essell-current/drinkware-v4.png" alt="Drinkware" loading="lazy"><h3>Drinkware <span aria-hidden="true">↗</span></h3></a></div></div></section>
-<section class="editorial-markets"><div class="wrap"><p class="eyebrow">Who we work with</p><h2>Different markets. One creative partner.</h2><div class="market-links"><a href="/private-label/">Retail &amp; private label <span>↗</span></a><a href="/services/#continuity">Casino loyalty &amp; incentives <span>↗</span></a><a href="/corporate-gifting/">Corporate gifting &amp; promotional programs <span>↗</span></a></div></div></section>
-<section class="v5-section v5-process"><div class="wrap"><h2>How it works</h2><div class="v5-process-grid"><div><span class="section-symbol">{symbol("brief")}</span><h3>Share the brief</h3><p>Audience, product, quantity, budget and timing.</p></div><div><span class="section-symbol">{symbol("sample")}</span><h3>Shape the product</h3><p>Options, materials, branding and samples.</p></div><div><span class="section-symbol">{symbol("check")}</span><h3>Confirm the details</h3><p>Review the product and packaging before final approval.</p></div><div><span class="section-symbol">{symbol("truck")}</span><h3>Plan delivery</h3><p>Confirm destinations and delivery timing.</p></div></div></div></section>
+<section class="v5-section v5-gallery-section"><div class="wrap"><div class="catalog-heading"><div><p class="eyebrow">Our product categories</p><h2>Explore products.</h2><p class="catalog-intro">Discover a versatile range of collections for retail, gifting and loyalty programs.</p></div>{button('Browse all products','/products/','text')}</div><div class="v5-product-grid">{gallery}</div></div></section>
+<section class="program-section"><div class="wrap">
+<h2>How your program comes together</h2>
+<div class="program-grid">
+<figure>{image("ship", "Container ship carrying freight")}<figcaption>Freight, warehousing and fulfillment planned around your rollout.</figcaption></figure>
+<div>
+<ol class="program-steps">
+<li><h3>Find the right source</h3><p>Share a product reference, target price and quantity. We work with manufacturing partners in India and China to find suitable materials and a factory for your brief.</p></li>
+<li><h3>Approve the details</h3><p>Review the sample, finish and packaging before production. The approved sample gives the team a reference for quality checks.</p></li>
+<li><h3>Plan the delivery</h3><p>Share your destinations and dates. We coordinate freight, U.S. warehousing and fulfillment around your launch, event or scheduled gift releases.</p></li>
+</ol>
+{button("Explore our services", "/services/", "text")}
+</div></div></div></section>
 '''
     schema = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Essell Global","url":"https://www.essellglobal.com/","email":"info@essellglobal.com","description":"Custom product development, private label collections, licensed brand opportunities and branded merchandise for business clients."}</script>'
     page('/', 'Essell Global | Custom Product Development & Private Label', 'Essell Global develops custom products, private label collections and branded merchandise for business clients across retail, corporate and incentive programs.', content, '/', extra_head=schema)
 
 
 def services():
-    content = split_intro('What we do','The right product, made for your business.','From custom product ideas to private label collections and branded programs, Essell helps clients turn a brief into something tangible, distinctive and ready to deliver.','design','Illustrative product development worktable')
-    content += f'<section class="section wrap">{section_intro("Our services","One partner. More possibilities.","Start with a product, a brand idea or an audience. We will help shape the right program for your goals and price point.")}{photo_cards([("Custom product development","Create a product around your idea, reference or specific requirements.","design","Illustrative product concept work"),("Private label collections","Build products and packaging with your own brand identity.","brand_product","Illustrative branded handbag"),("Licensed brand opportunities","Discuss brand-led products suited to your audience, subject to rights and availability.","handbags","Illustrative handbag collection"),("Corporate & promotional merchandise","Choose products that make client relationships, events and recognition memorable.","drinkware","Illustrative drinkware products"),("Product collections","Bring several categories together into a cohesive retail or incentive range.","bedding","Illustrative bedding collection"),("Logistics & delivery","Coordinate the practical route from approved product to the final destination.","luggage","Illustrative travel luggage")],"photo-card-grid photo-card-grid-three")}</section>'
-    content += f'<section class="section private-label-feature"><div class="wrap private-label-grid"><div>{image("apparel","Apparel example for a private label program")}</div><div>{eyebrow("Custom & private label")}<h2>Make it unmistakably yours.</h2><p>Develop the product, presentation and packaging around your customer. We can help you choose the right level of customization for your category, quantity and budget.</p><ul class="check-list"><li>Original concepts or adapted products</li><li>Branding and packaging options</li><li>Samples before final approval</li></ul>{button("Explore private label","/private-label/")}</div></div></section>'
-    content += f'<section class="section process-section"><div class="wrap process-grid"><div>{eyebrow("A simple path")}<h2>See the idea take shape.</h2><p>We make it easy to begin and give your team clear decisions at each stage.</p>{button("Tell us your idea","/contact-us/")}</div><div class="process-list"><div><span>01</span><strong>Share your brief</strong><p>Tell us about the audience, product, quantity, budget and timing.</p></div><div><span>02</span><strong>Review directions</strong><p>Explore product ideas, materials and branding options.</p></div><div><span>03</span><strong>Approve your product</strong><p>Review samples and confirm the final details.</p></div><div><span>04</span><strong>Plan delivery</strong><p>Agree on timing and the route to your destination.</p></div></div></div></section>'
-    content += f'<section class="section wrap" id="continuity">{section_intro("Continuity programs","Give customers something to come back for.","Build a coordinated series of products for loyalty, incentives and repeat engagement. For example, a four-week gifting program can release one coordinated item each week. We can help plan the assortment, packaging, and delivery schedule.")}<div class="logistics-feature" id="sourcing"><div>{image("ship","Container ship transporting goods")}</div><div><h2>Global sourcing &amp; warehousing</h2><p>We coordinate product sourcing, production schedules, warehousing and shipping. Share your delivery locations and dates so we can plan storage and distribution around your rollout.</p>{button("Plan your program","/contact-us/?interest=Continuity%20programs")}</div></div></section>'
+    content = split_intro("Our services", "Where do you need us to step in?", "Bring us a sketch, a sample or a delivery deadline. We help with product development, global sourcing and fulfillment.", "design", "Illustrative product development worktable")
+    content += f"""
+<section class="editorial-band"><div class="wrap">
+<h2>From development to delivery</h2>
+<div class="editorial-options">
+<article><h3>Develop &amp; customize</h3><p>Review materials, branding and packaging, then approve a sample for production.</p>{button("Explore private label", "/private-label/", "text")}</article>
+<article id="sourcing"><h3>Source &amp; produce</h3><p>We work with manufacturing partners in India and China to source materials and coordinate production and quality checks.</p>{button("Discuss sourcing", "/contact-us/?interest=Global%20sourcing%20%26%20warehousing", "text")}</article>
+</div></div></section>
+<section class="editorial-band"><div class="wrap program-grid">
+<figure>{image("ship", "Container ship carrying freight")}</figure>
+<div><h2>Ship &amp; fulfill</h2><p>We plan sea, air or ground freight around your schedule. U.S. warehousing holds goods for your rollout, and fulfillment gets orders to the people or locations on your distribution list.</p>{button("Discuss delivery", "/contact-us/?interest=Global%20sourcing%20%26%20warehousing", "text")}</div>
+</div></section>
+<section class="editorial-band" id="continuity"><div class="wrap program-grid">
+<figure>{image("bedding_hero", "Coordinated bedding collection concept")}</figure>
+<div><h2>Continuity programs</h2><p>Give customers a reason to come back with a coordinated collection. A four-week program, for example, can release one matching item each week. We help plan the assortment, packaging and delivery schedule.</p>{button("Plan a continuity program", "/contact-us/?interest=Continuity%20programs", "text")}</div>
+</div></section>"""
     page('/services/','Custom Product & Private Label Services | Essell Global','Explore custom product development, private label, licensed brand opportunities, branded merchandise and logistics support with Essell Global.',content,'/services/')
 
 
 def products():
     content = f'<section class="page-banner products-intro"><div class="wrap"><h1>Product categories</h1><p class="lead">Explore products for private label, retail and gifting programs.</p></div></section>'
-    content += f'<section class="wrap product-gallery products-grid" id="categories" aria-label="Browse product categories">{category_cards(CATEGORIES)}<div class="catalog-brief"><div><h2>Looking for something else?</h2><p>Tell us what you want to make, source or customize.</p></div>{button("Start a project","/contact-us/")}</div></section>'
+    content += f"""
+<section class="wrap product-gallery products-grid" id="categories" aria-label="Browse product categories">{category_cards(CATEGORIES)}</section>
+<section class="editorial-band"><div class="wrap">
+<h2>Have a product in mind?</h2>
+<div class="editorial-options editorial-options-three">
+<article><h3>Customize it</h3><p>Develop a product with your branding and packaging.</p>{button("Explore private label", "/private-label/", "text")}</article>
+<article><h3>Source it</h3><p>Send a photo, sample or specification so we can explore sourcing options.</p>{button("Discuss sourcing", "/services/#sourcing", "text")}</article>
+<article><h3>Need it sooner?</h3><p>Ask what inventory is available for your quantity and delivery date.</p>{button("Ask about availability", "/contact-us/?interest=Product%20collections", "text")}</article>
+</div></div></section>"""
     page('/products/','Product Categories & Private Label Solutions | Essell Global','Explore custom products across categories including home, travel, apparel, drinkware and electronics for custom products, private label and branded merchandise.',content,'/products/')
 
 
@@ -251,10 +291,18 @@ def markets():
 
 
 def about():
-    content = split_intro('About Essell','A product partner built for business.','Essell Global works with business clients to create custom merchandise, private label collections and branded product programs. We bring product thinking and practical delivery together.','design','Designer reviewing a product concept')
-    content += f'<section class="section wrap about-story"><div>{eyebrow("Our approach")}<h2>Start with what the product needs to do.</h2></div><div><p>Who will use it? What should it say about your brand? What price point and timing matter? These questions shape every product direction we bring to the table.</p><p>We support focused product requests and broader collections across retail, corporate, hospitality and incentive programs.</p>{button("Explore our services","/services/","text")}</div></section>'
-    content += f'<section class="section value-section"><div class="wrap">{section_intro("What you can expect","A partner who understands the whole brief.")}{photo_cards([("Product imagination","Ideas shaped by your audience, brand and price point.","serveware","Illustrative serveware product"),("Room to customize","Choose the details that make a product work for your business.","brand_product","Illustrative branded product"),("A clear route forward","Review options and samples before the finished product is delivered.","luggage","Illustrative travel products")],"photo-card-grid photo-card-grid-three")}</div></section>'
-    content += f'<section class="section wrap about-markets"><div>{eyebrow("Who we work with")}<h2>Made for ambitious clients and their audiences.</h2><p>Retail teams, private label brands, corporate merchandise groups, hospitality businesses and incentive providers each need products that fit a different moment. We tailor the brief to that moment.</p>{button("Explore products","/products/")}</div><div>{image("bags","Travel bag products for business merchandise programs")}</div></section>'
+    content = split_intro("About Essell Global", "Our story started with fine linens.", "Our family began manufacturing and exporting home textiles from India in 1997, supplying U.S. importers and retailers.", "bedding_hero", "Essell home textile collection")
+    content += f"""
+<section class="editorial-band"><div class="wrap">
+<h2>From India to California</h2>
+<div class="editorial-options">
+<article><h3>India, 1997</h3><p>We started with fine linens. As our U.S. customers asked us to source more, we expanded beyond home textiles into categories including bags, cookware and apparel.</p></article>
+<article><h3>California today</h3><p>From California, we develop and import products for U.S. retail, casino loyalty and corporate gifting programs. We work with longstanding manufacturing partners in India and China.</p></article>
+</div></div></section>
+<section class="editorial-band"><div class="wrap program-grid">
+<figure>{image("design", "Illustration of a product and materials review")}</figure>
+<div><h2>Who stands behind your program</h2><p>Essell is still a family business. The owners take personal responsibility for quality and deadlines, from the first sample to the final delivery.</p>{button("Explore our services", "/services/", "text")}</div>
+</div></section>"""
     page('/about-us/','About Essell Global | B2B Product Development Partner','Essell Global helps business clients create custom products, private label collections, licensed opportunities and branded merchandise.',content,'/about-us/')
 
 
@@ -269,26 +317,32 @@ BRANDS = [
 
 
 def brand_portfolio(moving=False):
-    cards = ''.join(
+    marks = [
         f'<li class="brand-mark"><img src="{logo}" alt="{escape(name)}" loading="lazy"></li>'
         if logo else f'<li class="brand-mark"><span>{escape(name)}</span></li>'
         for name, logo in BRANDS
-    )
-    track = f'<ul class="brand-mark-list">{cards}</ul>'
+    ]
     if moving:
-        track += f'<ul class="brand-mark-list brand-mark-copy" aria-hidden="true">{cards}</ul>'
-    action = button("Explore brand programs", "/license-exclusive-brands/", "text") if moving else ''
-    motion = ' brand-marquee' if moving else ''
-    return f'<section class="brand-portfolio"><div class="wrap"><div class="brand-portfolio-heading"><div><h2>{"Licensed and exclusive brands" if moving else "Brand portfolio"}</h2><p>Explore brand opportunities for retail, gifting and incentives. Availability depends on product, market and program.</p></div></div><div class="brand-mark-viewport{motion}"><div class="brand-mark-track">{track}</div></div>{action}</div></section>'
+        rails = []
+        for row in (marks[::2], marks[1::2]):
+            items = ''.join(row)
+            rails.append(f'<div class="brand-run"><ul>{items}</ul><ul aria-hidden="true">{items}</ul></div>')
+        return f'<section class="brand-chapter"><div class="wrap"><h2>Licensed and exclusive brands</h2><p>Find a brand for your next retail collection or gifting program.</p></div><div class="brand-runs">{"".join(rails)}</div><div class="wrap">{button("Explore brand programs", "/license-exclusive-brands/", "text")}</div></section>'
+    return f'<section class="brand-portfolio portfolio-gallery" id="brand-portfolio"><div class="wrap"><h2>The brand portfolio</h2><p>Availability depends on the product, market and program.</p><ul class="brand-mark-list">{"".join(marks)}</ul></div></section>'
 
 
 def brands():
-    content = f'<nav class="breadcrumb wrap" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Licensed & exclusive brands</span></nav>'
-    content += f'<section class="page-banner products-intro"><div class="wrap"><h1>Licensed and exclusive brands</h1><p class="lead">Develop branded merchandise and exclusive collections for retail, gifting and incentives.</p>{button("Discuss brand opportunities","/contact-us/?interest=Licensed%20brands")}</div></section>'
-    content += brand_portfolio()
-    content += f'<section class="section brand-offerings"><div class="wrap">{section_intro("Three ways to build","Choose the brand route that fits your program.","Start with a name people know, a product unique to your channel, or a brand of your own.")}{photo_cards([("Licensed brand merchandise","Explore suitable branded products and collections for your audience and channel.","brand_product","Illustrative branded handbag product"),("Exclusive product programs","Develop a distinctive product or range for your clients, campaign or retail space.","cookware","Illustrative cookware collection"),("Private label development","Create products and packaging that carry your own name and identity.","apparel","Illustrative apparel collection")],"photo-card-grid photo-card-grid-three")}</div></section>'
-    content += f'<section class="section brand-process"><div class="wrap brand-process-grid"><div>{eyebrow("Make the right match")}<h2>Tell us the audience. We’ll explore the product.</h2><p>Share the market, category, quantity and price point you have in mind. We can then discuss suitable brand and product routes, including the approvals needed for a licensed program.</p>{button("Start a brand conversation","/contact-us/?interest=Licensed%20brands")}</div><div class="brand-process-image">{image("luggage","Illustrative travel product collection")}</div></div></section>'
-    content += f'<section class="section wrap faq-section">{section_intro("Brand program questions","A useful place to begin.")}<div class="faq-grid"><details><summary>What is a licensed brand product program?</summary><p>It is a merchandise program that uses a brand name or identity with the appropriate rights and approvals for the product and market.</p></details><details><summary>Can Essell develop an exclusive collection?</summary><p>We can discuss product concepts and collections developed for a particular client, audience or sales channel.</p></details><details><summary>Which brands are available?</summary><p>Availability depends on the product category, territory and program. Tell us your brief and we can discuss relevant opportunities.</p></details><details><summary>Can we use our own brand instead?</summary><p>Yes. Our private label service can develop products and packaging around your own name and identity.</p></details></div></section>'
+    content = f"""
+<section class="brand-opening"><div class="wrap program-grid">
+<div><h1>Licensed and exclusive brands</h1><p>Find a brand for your next collection, or develop an exclusive assortment for your audience.</p>{button("Explore the portfolio", "#brand-portfolio")}</div>
+<figure>{image("brand_product", "Handbag collection concept")}</figure>
+</div></section>
+{brand_portfolio()}
+<section class="editorial-band"><div class="wrap editorial-options">
+<article><h2>Use a licensed brand</h2><p>Start with a name your audience recognizes. We can discuss suitable products, markets and the approvals your program needs.</p></article>
+<article><h2>Develop an exclusive collection</h2><p>Build an assortment around your retail channel, event or incentive program.</p>{button("Explore private label", "/private-label/", "text")}</article>
+</div></section>
+<section class="brand-enquiry"><div class="wrap"><h2>Have a brand or audience in mind?</h2>{button("Discuss brand options", "/contact-us/?interest=Licensed%20brands")}</div></section>"""
     schema = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.essellglobal.com/"},{"@type":"ListItem","position":2,"name":"Licensed & exclusive brands","item":"https://www.essellglobal.com/license-exclusive-brands/"}]}</script>'
     page('/license-exclusive-brands/','Licensed Brands & Exclusive Product Programs | Essell Global','Explore licensed brand merchandise, exclusive product programs and private label collections for retail, corporate gifting and incentives with Essell Global.',content,'/license-exclusive-brands/',extra_head=schema)
 
